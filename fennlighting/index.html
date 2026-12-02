@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FENN Lighting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a student-built nightlife lighting studio, confident and technical, never corporate.
+   IDEA: a pixel-mapped ceiling: parallel runs of addressable light, the thing FENN sells and the app drives.
+   PICTURE: real footage first: a three-screen video wall of the rooms lit up, then the build story in photos.
+   COLOUR and TYPE: FENN red #e3262f on near-black, white ink; the rainbow only lives inside the light strips. Unbounded + Inter.
+   LAYOUT: nav, video-wall hero, quick facts, packages, before/after, build story, FENN app, gallery, rig, FAQ, contact. */
+:root{color-scheme:dark;--bg:#0a0a0b;--bg2:#121214;--line:#26262a;--ink:#f4f2ef;--mute:#a6a3a0;--red:#e3262f;--red2:#ff4a52}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,46px);font-weight:700}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px;max-width:62ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red2)}
+.btn.ghost{border-color:#ffffff55;color:#fff;background:#0006}.btn.ghost:hover{border-color:#fff}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+/* the strip: one chasing run of pixels */
+.strip{height:4px;background:linear-gradient(90deg,#ff2d3c,#ff8a00,#ffe600,#2bff6a,#00d5ff,#3b5bff,#c23bff,#ff2d3c);background-size:50% 100%;animation:chase 6s linear infinite}
+@keyframes chase{to{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){.strip{animation:none}html{scroll-behavior:auto}}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:#0a0a0bee;backdrop-filter:blur(10px)}
+.navin{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto;flex-wrap:wrap}
+.logo{font-family:Unbounded,Inter,sans-serif;font-weight:800;font-size:22px;text-decoration:none;letter-spacing:.02em}.logo span{color:var(--red)}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}.links a{text-decoration:none;color:var(--mute);font-weight:500}.links a:hover{color:#fff}
+nav .btn{min-height:42px;padding:0 18px}
+@media(max-width:760px){.links{display:none}nav .btn{margin-left:auto}}
+/* hero */
+.hero{position:relative;height:min(88vh,860px);min-height:560px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#000;overflow:hidden}
+.hero video{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#0a0a0bcc 68%,#0a0a0b 100%)}
+.herotext{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 max(5vw,16px) clamp(32px,5vw,64px)}
+.herotext .wrap{display:grid;gap:18px}
+.hero h1{font-size:clamp(38px,6.4vw,84px);font-weight:800;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{font-size:clamp(16px,1.6vw,19px);color:#e6e3df;max-width:56ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero video:not(.main){display:none}}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.facts div{padding:26px max(2vw,16px);border-right:1px solid var(--line)}.facts div:last-child{border-right:0}
+.facts b{display:block;font-family:Unbounded,Inter,sans-serif;font-size:clamp(22px,2.6vw,32px);white-space:nowrap}
+.facts span{color:var(--mute);font-size:14px}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card video,.card img{aspect-ratio:4/3;width:100%;object-fit:cover}
+.card .in{padding:22px;display:grid;gap:12px;flex:1;align-content:start}
+.card ul{margin:0;padding-left:18px;color:var(--mute)}.card li{margin:4px 0}
+.card .btn{margin-top:auto;justify-self:start}
+.card.hot{border-color:var(--red)}
+.tag{justify-self:start;font-size:13px;font-weight:600;color:#fff;background:var(--red);padding:3px 10px;border-radius:999px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.steps div{padding:20px 20px 0 0;display:grid;gap:6px}.steps b{font-family:Unbounded,Inter,sans-serif;color:var(--red2);font-size:16px}.steps span{color:var(--mute);font-size:15px}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.pm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.pm video,.pm img{aspect-ratio:3/4;width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.proj{grid-template-columns:1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+@media(max-width:900px){.pk{grid-template-columns:1fr}}
+/* before after */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;max-width:620px;justify-self:end;width:100%}
+.ba figure{margin:0;position:relative;border-radius:16px;overflow:hidden}
+.ba img{width:100%;aspect-ratio:9/14;object-fit:cover}
+.ba figcaption{position:absolute;left:14px;top:14px;background:#000b;padding:4px 12px;border-radius:999px;font-weight:600;font-size:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+/* story */
+.story{display:grid;gap:clamp(56px,8vw,110px);margin-top:56px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,64px);align-items:center}
+.step:nth-child(even) .media{order:-1}
+.step .txt{display:grid;gap:14px}
+.step .k{color:var(--red2);font-weight:600;font-size:15px}
+.step p{color:var(--mute)}
+.media{display:grid;gap:10px;grid-template-columns:repeat(var(--c,1),minmax(0,1fr))}
+.media img,.media video{width:100%;height:100%;object-fit:cover;border-radius:14px;background:#000}
+.media .tall{aspect-ratio:3/4}.media .wide{aspect-ratio:16/10}
+@media(max-width:860px){.step{grid-template-columns:1fr}.step:nth-child(even) .media{order:0}}
+/* app */
+.app{background:linear-gradient(180deg,#160607,var(--bg) 85%)}
+.appgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:40px}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.phones video{aspect-ratio:9/16;object-fit:cover;border-radius:18px;width:100%;border:1px solid var(--line)}
+.feat{display:grid;gap:4px}
+.feat div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.feat b{font-family:Unbounded,Inter,sans-serif;font-size:15px;color:var(--red2)}
+.feat span{color:var(--mute)}
+@media(max-width:860px){.appgrid{grid-template-columns:1fr}}
+@media(max-width:420px){.feat div{grid-template-columns:1fr;gap:4px}}
+/* gallery */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:36px;scrollbar-width:thin}
+.gal figure{flex:0 0 clamp(220px,26vw,300px);scroll-snap-align:start;margin:0}
+.gal video,.gal img{aspect-ratio:9/16;width:100%;object-fit:cover;border-radius:16px;background:#000}
+.gal figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.galhead{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:#fff;font-size:20px;cursor:pointer}
+.arrows button:hover{border-color:#fff}
+/* rig */
+table{width:100%;border-collapse:collapse;margin-top:32px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:14px}
+td:first-child{font-weight:600;white-space:nowrap}
+td:last-child{color:var(--mute)}
+.rigpics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.rigpics img{aspect-ratio:1;object-fit:cover;border-radius:14px;width:100%}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-weight:500}.rigpics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--red2);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding-bottom:16px;max-width:70ch}
+/* contact */
+.contact{background:var(--bg2);border-top:1px solid var(--line)}
+form{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute);font-weight:500}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+.sent{display:none;grid-column:1/-1;background:#1d0b0c;border:1px solid var(--red);border-radius:12px;padding:14px}
+.sent.on{display:block}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1340px;margin:0 auto}
+</style>
+</head>
+<body>
+<nav><div class="strip"></div><div class="navin">
+  <a class="logo" href="#top"><span>F</span>ENN</a>
+  <div class="links"><a href="#how">How it works</a><a href="#projects">Projects</a><a href="#build">The build</a><a href="#software">Software</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a></div>
+  <a class="btn red" href="#contact">Get a quote</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <video class="lz" data-src="media/v-basement-dashes.mp4" poster="media/v-basement-dashes.jpg" muted loop playsinline></video>
+  <video class="lz main" data-src="media/v-lounge-cycle.mp4" poster="media/v-lounge-cycle.jpg" muted loop playsinline></video>
+  <video class="lz" data-src="media/v-dj-redlines.mp4" poster="media/v-dj-redlines.jpg" muted loop playsinline></video>
+  <div class="herotext"><div class="wrap">
+    <h1>Your ceiling, turned into a <em>light show.</em></h1>
+    <p>FENN designs, installs and programs pixel-mapped LED ceilings for chapter houses, lounges and party spaces, run from our own audio-reactive control software.</p>
+    <div class="ctas"><a class="btn red" href="#contact">Book a walkthrough</a><a class="btn ghost" href="#gallery">See it running</a></div>
+  </div></div>
+</header>
+
+<section class="facts">
+  <div><b>720</b><span>LEDs per meter, a solid line of light</span></div>
+  <div><b>16</b><span>pixel outputs on one controller</span></div>
+  <div><b>24V</b><span>low-voltage, power-injected runs</span></div>
+  <div><b>Live</b><span>synced to the music in real time</span></div>
+</section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>No packages. Built around your space.</h2>
+  <p class="lede">Every install is designed around where you want light: a basement dance floor, a lounge ceiling, a bar or a DJ booth. Tell us the space and we'll lay out the runs, then quote it.</p>
+  <div class="pk">
+    <article class="card"><video class="lz" data-src="media/v-dancers-flash.mp4" poster="media/v-dancers-flash.jpg" muted loop playsinline></video>
+      <div class="in"><h3>Basements and dance floors</h3><p class="lede" style="margin:0;font-size:15px">Dense runs over the floor that hit with the music.</p></div></article>
+    <article class="card"><video class="lz" data-src="media/v-lounge-walk.mp4" poster="media/v-lounge-walk.jpg" muted loop playsinline></video>
+      <div class="in"><h3>Lounges and common rooms</h3><p class="lede" style="margin:0;font-size:15px">Clean ceiling lines with calm presets for everyday use.</p></div></article>
+    <article class="card"><video class="lz" data-src="media/v-booth-crowd.mp4" poster="media/v-booth-crowd.jpg" muted loop playsinline></video>
+      <div class="in"><h3>DJ booths and event spaces</h3><p class="lede" style="margin:0;font-size:15px">Lighting the DJ can drive live from the booth.</p></div></article>
+  </div>
+  <div class="steps">
+    <div><b>Walkthrough</b><span>We see the room, measure it and talk about how you use it.</span></div>
+    <div><b>Layout</b><span>A 3D model of your space with every run planned, so you see it before anything goes up.</span></div>
+    <div><b>Install</b><span>Strip, power and controller installed and wired to the plan.</span></div>
+    <div><b>Program</b><span>Scenes and music-reactive effects set up in FENN, and someone in your house shown how to run it.</span></div>
+  </div>
+  <div class="ctas" style="margin-top:28px"><a class="btn red" href="#contact">Tell us about your space</a></div>
+</div></section>
+
+<section class="band" id="projects" style="padding-top:0"><div class="wrap">
+  <h2>Installs so far</h2>
+  <div class="proj">
+    <article class="card"><div class="pm"><video class="lz" data-src="media/v-basement-dashes.mp4" poster="media/v-basement-dashes.jpg" muted loop playsinline></video><img src="media/p-basement-red.jpg" alt="Phi Gamma Delta basement lit red with parallel ceiling lines" loading="lazy"></div>
+      <div class="in"><span class="tag">Install 1</span><h3>Phi Gamma Delta, Boulder</h3><p class="lede" style="margin:0;font-size:15px">The first one. Rows of parallel runs across the basement ceiling over the dance floor, built to party under.</p></div></article>
+    <article class="card"><div class="pm"><video class="lz" data-src="media/v-lounge-cycle.mp4" poster="media/v-lounge-cycle.jpg" muted loop playsinline></video><img src="media/p-lounge-rainbow.jpg" alt="Phi Delta Theta lounge ceiling in a rainbow gradient" loading="lazy"></div>
+      <div class="in"><span class="tag">Install 2</span><h3>Phi Delta Theta, University of Maryland</h3><p class="lede" style="margin:0;font-size:15px">A full lounge ceiling, modeled in Fusion 360 before install, and the room FENN's control software was built around.</p></div></article>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap split">
+  <div><h2>Same room. Same night.</h2><p class="lede">The lounge before the install, and the same space with the ceiling runs live. No new furniture, no paint. Just light.</p></div>
+  <div class="ba"><figure><img src="media/p-before.jpg" alt="The lounge dark before the install" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="media/p-after.jpg" alt="The lounge lit in warm orange ceiling lines" loading="lazy"><figcaption>After</figcaption></figure></div>
+</div></section>
+
+<section class="band" id="build" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Inside an install</h2>
+  <p class="lede">Our second install, the Phi Delta Theta lounge at UMD, step by step from a dark room to a pixel-mapped ceiling.</p>
+  <div class="story">
+    <div class="step"><div class="txt"><span class="k">Model it first</span><h3>Every run planned in Fusion 360</h3><p>Before buying a foot of strip, the room was modeled to scale: beams, doorways, windows and the drop ceiling. "Lounge Lights" went through several versions to settle spacing, run lengths and where power and data enter, with runs color-coded in the render to plan the wiring.</p></div>
+      <div class="media" style="--c:2"><img class="wide" src="media/p-render-v2.jpg" alt="Fusion 360 render of the lounge with red, green and blue planned runs" loading="lazy"><img class="wide" src="media/p-render-v3.jpg" alt="Second render angle of the lounge model" loading="lazy"><img class="wide" style="grid-column:1/-1;aspect-ratio:16/8" src="media/p-render-fusion.jpg" alt="Fusion 360 in-canvas render showing the light lines on the ceiling" loading="lazy"></div></div>
+    <div class="step"><div class="txt"><span class="k">Choose the parts</span><h3>COB strip, so it reads as a line, not dots</h3><p>The ceiling uses 24V WS2811 FCOB strip at 720 LEDs per meter. The phosphor coating blends the LEDs into one continuous bar of light, and the strip is still addressable in segments, so color can move along each run. 24V keeps current low over long runs, and 16 AWG feeds inject power along the way so the far end stays as bright as the near end.</p></div>
+      <div class="media" style="--c:2"><img class="tall" src="media/p-strip-closeup.jpg" alt="Close-up of the COB pixel strip and its connector" loading="lazy"><video class="lz tall" data-src="media/v-install.mp4" poster="media/v-install.jpg" muted loop playsinline></video></div></div>
+    <div class="step"><div class="txt"><span class="k">First light</span><h3>Patched pixel by pixel</h3><p>Early shows ran in QLC+, the open-source lighting console. Every segment was patched as an RGB fixture, sent over sACN (E1.31) and Art-Net through a direct Ethernet link, then grouped into an RGB matrix so effects could sweep across the whole ceiling at once.</p></div>
+      <div class="media" style="--c:2"><img class="tall" src="media/p-qlc-fixtures.jpg" alt="QLC+ fixture list of generic RGB pixels with DMX addresses" loading="lazy"><img class="tall" src="media/p-qlc-matrix.jpg" alt="QLC+ RGB matrix editor" loading="lazy"></div></div>
+    <div class="step"><div class="txt"><span class="k">Level up the hardware</span><h3>Moved to a pro pixel controller</h3><p>The rig now runs an Advatek PixLite E16-S Mk3: 16 pixel outputs (32 in expanded mode), configurable color order, pixel grouping and brightness limits per output. It's the same class of controller used in commercial installs, and it is fed straight from a laptop over Ethernet.</p></div>
+      <div class="media" style="--c:2"><img class="tall" src="media/p-pixlite-desk.jpg" alt="Advatek PixLite controller wired to a test strip" loading="lazy"><img class="tall" src="media/p-pixlite-ports.jpg" alt="Close-up of the PixLite output terminals" loading="lazy"></div></div>
+    <div class="step"><div class="txt"><span class="k">Lights on</span><h3>Then the room did the rest</h3><p>With the runs across the ceiling, the space changes completely with one click: solid red for a theme night, slow color cycles for hanging out, and fast chases once the DJ starts.</p></div>
+      <div class="media" style="--c:2"><img class="tall" src="media/p-blue-fan.jpg" alt="Blue light runs fanning across a textured ceiling" loading="lazy"><img class="tall" src="media/p-basement-red.jpg" alt="Basement lit red with parallel ceiling lines" loading="lazy"></div></div>
+  </div>
+</div></section>
+
+<section class="band app" id="software"><div class="wrap">
+  <h2>FENN: the software that runs it</h2>
+  <p class="lede">QLC+ got the first show running, but a party needed something faster to drive. So we wrote our own. FENN (Fixture Effects Network Node) is audio and video control for LED lighting, built from the ground up for pixel ceilings and refined over a dozen-plus builds.</p>
+  <div class="appgrid">
+    <div class="phones"><video class="lz" data-src="media/v-app-control.mp4" poster="media/v-app-control.jpg" muted loop playsinline></video><video class="lz" data-src="media/v-app-preview.mp4" poster="media/v-app-preview.jpg" muted loop playsinline></video></div>
+    <div class="feat">
+      <div><b>Audio</b><span>Effects react to the music and lock to the beat, so the ceiling moves with the DJ instead of on a timer.</span></div>
+      <div><b>Video</b><span>Play media and generated effects straight across the pixel map, with a live output preview of the whole ceiling.</span></div>
+      <div><b>Effects</b><span>An effect engine with rainbows, chases, wipes, sparkles and strobes, plus speed, scale and direction controls.</span></div>
+      <div><b>Colors</b><span>Custom palettes and saved presets, so a theme night is one click.</span></div>
+      <div><b>Network</b><span>Outputs Art-Net to the pixel controller and syncs across universes as the install grows.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="gallery"><div class="wrap">
+  <div class="galhead"><div><h2>On the night</h2><p class="lede">Real footage from real events. No renders, no filters.</p></div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Previous">‹</button><button type="button" id="next" aria-label="Next">›</button></div></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Event gallery">
+    <figure><video class="lz" data-src="media/v-pixel-dots.mp4" poster="media/v-pixel-dots.jpg" muted loop playsinline></video><figcaption>Segment mode: the strip broken into moving pixels</figcaption></figure>
+    <figure><video class="lz" data-src="media/v-dj-blue.mp4" poster="media/v-dj-blue.jpg" muted loop playsinline></video><figcaption>Behind the decks</figcaption></figure>
+    <figure><video class="lz" data-src="media/v-lounge-dots.mp4" poster="media/v-lounge-dots.jpg" muted loop playsinline></video><figcaption>Rainbow pixels across the lounge</figcaption></figure>
+    <figure><img src="media/p-white-party.jpg" alt="Packed white party under teal ceiling lines" loading="lazy"><figcaption>White party, teal ceiling</figcaption></figure>
+    <figure><video class="lz" data-src="media/v-lounge-purple.mp4" poster="media/v-lounge-purple.jpg" muted loop playsinline></video><figcaption>Purple chase after dark</figcaption></figure>
+    <figure><video class="lz" data-src="media/v-crowd-wide.mp4" poster="media/v-crowd-wide.jpg" muted loop playsinline></video><figcaption>Full house</figcaption></figure>
+    <figure><img src="media/p-lounge-rainbow.jpg" alt="Lounge ceiling runs in a rainbow gradient" loading="lazy"><figcaption>Gradient mode</figcaption></figure>
+    <figure><img src="media/p-basement-purple.jpg" alt="Basement lit purple during an event" loading="lazy"><figcaption>Basement, event night</figcaption></figure>
+    <figure><img src="media/p-lounge-green.jpg" alt="Lounge with green and gold ceiling lines" loading="lazy"><figcaption>Lounge, green sweep</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="rig" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>The rig, part by part</h2>
+  <p class="lede">No mystery boxes. This is what goes into your ceiling.</p>
+  <table class="stack"><thead><tr><th>Part</th><th>What we use</th><th>Why</th></tr></thead><tbody>
+    <tr><td>Strip</td><td>BTF-Lighting WS2811 24V FCOB, 720 LEDs/m, 12 mm, UL listed</td><td>Continuous line of light, addressable in segments</td></tr>
+    <tr><td>Controller</td><td>Advatek PixLite E16-S Mk3</td><td>16 outputs (32 expanded), per-output mapping and brightness limits</td></tr>
+    <tr><td>Power</td><td>24V 15A 360W supplies</td><td>Low-voltage DC sized to the load of each zone</td></tr>
+    <tr><td>Injection</td><td>16 AWG 2-conductor tinned copper</td><td>Even brightness from end to end on long runs</td></tr>
+    <tr><td>Protocols</td><td>Art-Net and sACN (E1.31) over Ethernet</td><td>Industry standards, so other consoles can drive it too</td></tr>
+    <tr><td>Software</td><td>FENN (QLC+ compatible setup)</td><td>Audio-reactive control built for this rig</td></tr>
+  </tbody></table>
+  <div class="rigpics"><img src="media/p-mounting.jpg" alt="Mounting strip along the ceiling grid" loading="lazy"><img src="media/p-qlc-universes.jpg" alt="Universe patching on the laptop" loading="lazy"><img src="media/p-app-preview.jpg" alt="FENN output preview driving the ceiling" loading="lazy"></div>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="wrap" style="max-width:860px">
+  <h2 style="margin-bottom:20px">Questions people ask</h2>
+  <details><summary>What does it cost?</summary><p>It depends on the space: how many runs, how long they are, and how the ceiling is built. Send us the room and we will quote it after a walkthrough.</p></details>
+  <details><summary>How long does an install take?</summary><p>It depends on the number of runs and the ceiling. The walkthrough and 3D model come first, and you get a timeline with the quote before anything is ordered.</p></details>
+  <details><summary>Is it safe to leave up?</summary><p>Everything at the ceiling is 24V low-voltage DC on UL-listed strip. Power supplies are sized per zone, and long runs get injection wiring so nothing is overloaded.</p></details>
+  <details><summary>Who controls it once you leave?</summary><p>You do. We set up presets you can trigger from a laptop, and we can teach someone in your house to run FENN for events. Or book us to run the show.</p></details>
+  <details><summary>Does it sync to music?</summary><p>Yes. FENN listens to the audio and drives effects to the beat, which is what makes the party footage above look the way it does.</p></details>
+  <details><summary>Can it work with our existing lights?</summary><p>If your pixels or controller speak Art-Net or sACN, most likely yes. Send us what you have and we'll tell you.</p></details>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap split" style="align-items:start">
+  <div><h2>Let's light your space.</h2><p class="lede">Tell us about the room and the kind of nights you throw. We'll set up a walkthrough and send back a layout.</p>
+    <p class="lede" style="margin-top:24px">Email <a href="mailto:dylanrfenn@gmail.com"><b id="em">dylanrfenn@gmail.com</b></a><br>Call or text <a href="tel:+14436854445"><b>443-685-4445</b></a></p></div>
+  <form id="f">
+    <label>Name<input id="n" required autocomplete="name"></label>
+    <label>Email<input id="e" type="email" required autocomplete="email"></label>
+    <label>Organization or venue<input id="o"></label>
+    <label>Where do you want lights?<input id="p" placeholder="Basement, lounge, bar, DJ booth"></label>
+    <label class="full">About the space<textarea id="m" placeholder="Room size, ceiling type, when your next event is"></textarea></label>
+    <button class="btn red full" type="submit">Send request</button>
+    <div class="sent" id="sent" role="status"></div>
+  </form>
+</div></section>
+
+<div class="strip"></div>
+<footer><span><b style="color:#fff">FENN</b> · Fixture Effects Network Node</span><span>Installs in Boulder, CO and College Park, MD · dylanrfenn@gmail.com · 443-685-4445</span></footer>
+
+<script>
+{
+const EMAIL=document.getElementById('em').textContent;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>{for(const x of es){const v=x.target;if(x.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!reduce)v.play().catch(()=>{})}else if(v.src)v.pause()}},{rootMargin:'200px'});
+document.querySelectorAll('video.lz').forEach(v=>io.observe(v));
+const g=document.getElementById('gal');
+const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f.offsetWidth+14),behavior:reduce?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+  const val=id=>document.getElementById(id).value.trim();
+  const body=`Name: ${val('n')}\nEmail: ${val('e')}\nOrganization: ${val('o')}\nSpace: ${val('p')}\n\n${val('m')}`;
+  const s=document.getElementById('sent');
+  s.textContent=`Almost there. Your email app should open with this request filled in. If it doesn't, email ${EMAIL} or text 443-685-4445.`;
+  s.classList.add('on');
+  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Lighting install request'+(val('o')?': '+val('o'):''))}&body=${encodeURIComponent(body)}`;
+});
+}
+</script>
+</body>
+</html>
